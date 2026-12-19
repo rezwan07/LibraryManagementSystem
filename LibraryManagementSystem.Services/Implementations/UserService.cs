@@ -107,7 +107,7 @@ namespace LibraryManagementSystem.Services.Implementations
                 };
             }
 
-            if (!user.IsActive)
+             if (!user.IsActive)
             {
                 _logger.LogWarning("Login failed - inactive account: {Email}", loginDto.Email);
                 return new AuthResultDTO

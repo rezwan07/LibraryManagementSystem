@@ -23,6 +23,7 @@ namespace LibraryManagementSystem.Services
             services.AddScoped<IBookService, BookService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IJwtTokenService, JwtTokenService>();
+            services.AddScoped<IBorrowService, BorrowService>();
 
             return services;
         }

@@ -28,6 +28,15 @@
                         </li>
                         @if(User.Identity?.IsAuthenticated == true)
                             {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Borrow" asp-action="MyBooks">📖 My Books</a>
+                                </li>
+                                @if (User.IsInRole("Admin") || User.IsInRole("Librarian"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link text-dark" asp-controller="Borrow" asp-action="All">📊 All Borrows</a>
+                                    </li>
+                                }
                                 @if (User.IsInRole("Admin"))
                                 {
                                     <li class="nav-item">

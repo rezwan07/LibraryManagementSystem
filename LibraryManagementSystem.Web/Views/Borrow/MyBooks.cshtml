@@ -1,0 +1,76 @@
+﻿@model IEnumerable<LibraryManagementSystem.Services.DTOs.BorrowRecordDTO>
+@{
+    ViewData["Title"] = "My Borrowed Books";
+}
+
+<h2>📖 My Borrowed Books</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p class="text-muted">You haven't borrowed any books yet.</p>
+}
+else
+{
+    <table class="table table-hover mt-3">
+        <thead class="table-light">
+            <tr>
+                <th>Book</th>
+                <th>Borrowed</th>
+                <th>Due</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr class="@(r.IsOverdue ? "table-danger" : "")">
+                    <td>
+                        <strong>@r.BookTitle</strong>
+                        <br /><small class="text-muted">@r.BookAuthor</small>
+                    </td>
+                    <td>@r.BorrowDate.ToString("dd MMM yyyy")</td>
+                    <td>@r.DueDate.ToString("dd MMM yyyy")</td>
+                    <td>
+                        @if (r.IsReturned)
+                        {
+                            <span class="badge bg-secondary">Returned</span>
+                            @if (r.FineAmount > 0)
+                            {
+                                <br /><small class="text-danger">Fine: @r.FineAmount.Value.ToString("C")</small>
+                            }
+                        }
+                        else if (r.IsOverdue)
+                        {
+                            <span class="badge bg-danger">Overdue by @r.DaysOverdue days</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (!r.IsReturned)
+                        {
+                            <form asp-action="Return" asp-route-id="@r.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-primary"
+                                        onclick="return confirm('Return this book?')">
+                                    Return
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

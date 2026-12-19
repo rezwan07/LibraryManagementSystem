@@ -1,0 +1,39 @@
+﻿@model IEnumerable<LibraryManagementSystem.Services.DTOs.BorrowRecordDTO>
+@{
+    ViewData["Title"] = "All Active Borrows";
+}
+
+<h2>📚 All Active Borrows</h2>
+
+<table class="table table-hover mt-3">
+    <thead class="table-light">
+        <tr>
+            <th>User</th>
+            <th>Book</th>
+            <th>Borrowed</th>
+            <th>Due</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr class="@(r.IsOverdue ? "table-warning" : "")">
+                <td>@r.UserName<br /><small class="text-muted">@r.UserEmail</small></td>
+                <td>@r.BookTitle</td>
+                <td>@r.BorrowDate.ToString("dd MMM yyyy")</td>
+                <td>@r.DueDate.ToString("dd MMM yyyy")</td>
+                <td>
+                    @if (r.IsOverdue)
+                    {
+                        <span class="badge bg-danger">Overdue @r.DaysOverdue days</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">On time</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
